@@ -10,15 +10,13 @@
 :root {
     --lens-red: #e2001a;
     --lens-yellow: #ffd700;
-    --lens-dark: #1a1a2e;
-    --lens-darker: #0f0f1e;
-    --gold-light: #fff3c4;
-    --red-light: #ffe0e0;
-    --text-light: #ffffff;
-    --text-muted: #b0b0c0;
-    --card-bg: rgba(255, 255, 255, 0.06);
-    --card-border: rgba(255, 215, 0, 0.15);
-    --gradient-hero: linear-gradient(135deg, #1a1a2e 0%, #2d1b1b 50%, #1a1a2e 100%);
+    --bg-dark: #0d0d0d;
+    --bg-section: #141414;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 215, 0, 0.2);
+    --text-white: #f5f5f5;
+    --text-light: #e0e0e0;
+    --text-muted: #a0a0a0;
 }
 
 html {
@@ -27,8 +25,8 @@ html {
 
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: var(--lens-darker);
-    color: var(--text-light);
+    background-color: var(--bg-dark);
+    color: var(--text-white);
     overflow-x: hidden;
     line-height: 1.6;
 }
@@ -55,7 +53,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: var(--gradient-hero);
+    background: linear-gradient(160deg, #0d0d0d 0%, #1a0a0a 40%, #0d0d0d 70%, #0d0a00 100%);
     text-align: center;
     padding: 2rem;
     position: relative;
@@ -69,8 +67,8 @@ body {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at 30% 50%, rgba(226, 0, 26, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 70% 50%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+    background: radial-gradient(circle at 30% 50%, rgba(226, 0, 26, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(255, 215, 0, 0.06) 0%, transparent 50%);
     animation: heroGlow 8s ease-in-out infinite alternate;
 }
 
@@ -99,7 +97,8 @@ body {
     box-shadow: 0 0 60px rgba(226, 0, 26, 0.4),
                 0 0 120px rgba(255, 215, 0, 0.2);
     animation: badgePulse 2s ease-in-out infinite;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    cursor: pointer;
 }
 
 @keyframes badgePulse {
@@ -112,7 +111,8 @@ body {
     font-size: clamp(2.5rem, 6vw, 5rem);
     letter-spacing: 2px;
     margin-bottom: 1rem;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    color: var(--text-white);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
 }
 
 .name-highlight {
@@ -137,7 +137,7 @@ body {
     display: inline-block;
     padding: 1rem 2.5rem;
     background: linear-gradient(135deg, var(--lens-red), #cc0017);
-    color: white;
+    color: #ffffff;
     text-decoration: none;
     border-radius: 50px;
     font-weight: 700;
@@ -184,10 +184,6 @@ section {
     margin: 0 auto;
 }
 
-section:nth-child(odd) {
-    background: transparent;
-}
-
 h2 {
     font-family: 'Bangers', cursive;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -211,17 +207,15 @@ h2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
-    margin-bottom: 3rem;
 }
 
 .stat-card {
-    background: var(--card-bg);
+    background: var(--bg-card);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 2rem 1.5rem;
     text-align: center;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
 }
 
 .stat-card:hover {
@@ -246,71 +240,6 @@ h2 {
 
 .stat-comment {
     font-size: 0.85rem;
-    color: var(--text-muted);
-    font-style: italic;
-}
-
-/* ============================================
-   LIVE COUNTER
-   ============================================ */
-.live-counter {
-    background: linear-gradient(135deg, rgba(226, 0, 26, 0.1), rgba(255, 215, 0, 0.1));
-    border: 2px solid var(--lens-yellow);
-    border-radius: 20px;
-    padding: 2.5rem;
-    text-align: center;
-}
-
-.live-counter h3 {
-    font-family: 'Bangers', cursive;
-    font-size: 1.5rem;
-    color: var(--lens-yellow);
-    margin-bottom: 1.5rem;
-}
-
-.counter-display {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-}
-
-.counter-unit {
-    background: var(--lens-darker);
-    border-radius: 15px;
-    padding: 1rem 1.5rem;
-    min-width: 100px;
-}
-
-.counter-unit span {
-    display: block;
-    font-family: 'Bangers', cursive;
-    font-size: 2.5rem;
-    color: var(--lens-red);
-}
-
-.counter-unit small {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.counter-separator {
-    font-family: 'Bangers', cursive;
-    font-size: 2.5rem;
-    color: var(--lens-yellow);
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-}
-
-.counter-note {
-    margin-top: 1rem;
     color: var(--text-muted);
     font-style: italic;
 }
@@ -389,11 +318,10 @@ h2 {
 }
 
 .timeline-content {
-    background: var(--card-bg);
+    background: var(--bg-card);
     border: 1px solid var(--card-border);
     border-radius: 15px;
     padding: 1.5rem;
-    backdrop-filter: blur(10px);
 }
 
 .timeline-item.highlight .timeline-content {
@@ -405,7 +333,7 @@ h2 {
 .timeline-content h3 {
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
-    color: var(--text-light);
+    color: var(--text-white);
 }
 
 .timeline-item.highlight .timeline-content h3 {
@@ -415,7 +343,7 @@ h2 {
 
 .timeline-content p {
     font-size: 0.9rem;
-    color: var(--text-muted);
+    color: var(--text-light);
     line-height: 1.5;
 }
 
@@ -429,13 +357,12 @@ h2 {
 }
 
 .world-card {
-    background: var(--card-bg);
+    background: var(--bg-card);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 1.8rem 1.2rem;
     text-align: center;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
 }
 
 .world-card:hover {
@@ -480,13 +407,12 @@ h2 {
 }
 
 .celeb-card {
-    background: var(--card-bg);
+    background: var(--bg-card);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 2rem 1.5rem;
     text-align: center;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
 }
 
 .celeb-card:hover {
@@ -525,7 +451,7 @@ h2 {
 
 .celeb-joke {
     font-size: 0.85rem;
-    color: var(--lens-red);
+    color: #ff6b6b;
     font-style: italic;
     font-weight: 600;
 }
@@ -540,13 +466,12 @@ h2 {
 }
 
 .anecdote-card {
-    background: var(--card-bg);
+    background: var(--bg-card);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 2rem 1.5rem;
     text-align: center;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
 }
 
 .anecdote-card:hover {
@@ -569,7 +494,7 @@ h2 {
 
 .anecdote-card p {
     font-size: 0.9rem;
-    color: var(--text-muted);
+    color: var(--text-light);
     line-height: 1.5;
 }
 
@@ -583,7 +508,7 @@ h2 {
 }
 
 .compare-card {
-    background: var(--card-bg);
+    background: var(--bg-card);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 1.5rem;
@@ -591,7 +516,6 @@ h2 {
     align-items: center;
     gap: 1rem;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
 }
 
 .compare-card:hover {
@@ -615,7 +539,7 @@ h2 {
 .compare-now .compare-year { color: var(--lens-yellow); }
 
 .compare-then p { color: var(--text-muted); font-size: 0.85rem; }
-.compare-now p { color: var(--text-light); font-size: 0.85rem; }
+.compare-now p { color: var(--text-white); font-size: 0.85rem; }
 
 .compare-vs {
     font-family: 'Bangers', cursive;
@@ -661,7 +585,7 @@ h2 {
 .final-text {
     font-size: 1.1rem;
     line-height: 1.8;
-    color: var(--text-muted);
+    color: var(--text-light);
     margin-bottom: 2rem;
 }
 
@@ -715,23 +639,6 @@ h2 {
         font-size: 3.5rem;
     }
 
-    .counter-display {
-        gap: 0.3rem;
-    }
-
-    .counter-unit {
-        min-width: 70px;
-        padding: 0.8rem;
-    }
-
-    .counter-unit span {
-        font-size: 1.8rem;
-    }
-
-    .counter-separator {
-        font-size: 1.8rem;
-    }
-
     .compare-card {
         flex-direction: column;
     }
@@ -759,25 +666,14 @@ h2 {
     .compare-grid {
         grid-template-columns: 1fr;
     }
-
-    @media (min-width: 400px) {
-        .stats-grid,
-        .world-grid,
-        .celeb-grid,
-        .anecdotes-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
 }
 
-@media (max-width: 400px) {
-    .counter-display {
-        flex-direction: column;
-    }
-
-    .counter-separator {
-        transform: rotate(90deg);
-        font-size: 1.5rem;
+@media (min-width: 400px) and (max-width: 768px) {
+    .stats-grid,
+    .world-grid,
+    .celeb-grid,
+    .anecdotes-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
